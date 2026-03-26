@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <div class="app-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="3" width="9" height="9" rx="1.5" fill="var(--accent)"/>
+          <rect x="13" y="3" width="9" height="9" rx="1.5" fill="var(--accent)" opacity="0.5"/>
+          <rect x="2" y="14" width="9" height="9" rx="1.5" fill="var(--accent)" opacity="0.5"/>
+          <rect x="13" y="14" width="9" height="9" rx="1.5" fill="var(--accent)" opacity="0.3"/>
+        </svg>
+      </div>
+      <span class="app-name">Inventory Manager</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="tb-btn" id="btn-minimize" title="Minimize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5.5" width="12" height="1" fill="currentColor"/></svg>
+      </button>
+      <button class="tb-btn" id="btn-maximize" title="Maximize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button class="tb-btn close" id="btn-close" title="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- App Layout -->
+  <div class="app">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="nav-section">
+        <button class="nav-btn active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="products">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Products</span>
+        </button>
+        <button class="nav-btn" data-view="stock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Stock Entry</span>
+        </button>
+        <button class="nav-btn" data-view="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 16 14"/></svg>
+          <span>History</span>
+        </button>
+      </div>
+      <div class="nav-footer">
+        <div class="version-tag">v1.0.0</div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Dashboard -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-header">
+          <h1>Dashboard</h1>
+          <span class="subtitle" id="current-date"></span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="stat-info">
+              <span class="stat-label">Total Products</span>
+              <span class="stat-value" id="stat-products">—</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="stat-info">
+              <span class="stat-label">Total Stock Units</span>
+              <span class="stat-value" id="stat-stock">—</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon yellow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="stat-info">
+              <span class="stat-label">Low Stock</span>
+              <span class="stat-value" id="stat-low">—</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="stat-info">
+              <span class="stat-label">Out of Stock</span>
+              <span class="stat-value" id="stat-out">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-bottom">
+          <div class="panel">
+            <div class="panel-header"><h3>Recent Activity</h3></div>
+            <div id="recent-activity" class="activity-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Low Stock Alerts</h3></div>
+            <div id="low-stock-list" class="activity-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="view" id="view-products">
+        <div class="view-header">
+          <h1>Products</h1>
+          <div class="header-actions">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" id="product-search" placeholder="Search products…" />
+            </div>
+            <button class="btn-primary" id="btn-add-product">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Product
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="products-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Unit</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Stock Entry -->
+      <section class="view" id="view-stock">
+        <div class="view-header">
+          <h1>Stock Entry</h1>
+          <span class="subtitle">Add, sell, adjust, or remove stock</span>
+        </div>
+        <div class="stock-entry-layout">
+          <div class="stock-form-panel">
+            <div class="form-group">
+              <label>Product</label>
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="stock-product-search" placeholder="Search & select product…" autocomplete="off" />
+              </div>
+              <div id="stock-product-dropdown" class="dropdown hidden"></div>
+              <div id="selected-product-card" class="selected-card hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Operation Type</label>
+              <div class="op-type-grid">
+                <button class="op-btn active" data-op="add">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Stock
+                </button>
+                <button class="op-btn" data-op="sell">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                  Sell
+                </button>
+                <button class="op-btn" data-op="return">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 106 5.3L3 8"/></svg>
+                  Return
+                </button>
+                <button class="op-btn" data-op="damage">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Damage
+                </button>
+                <button class="op-btn" data-op="remove">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+                  Remove
+                </button>
+                <button class="op-btn" data-op="adjust">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                  Adjust
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label id="qty-label">Quantity</label>
+              <input type="number" id="stock-qty" class="form-input" min="0" placeholder="Enter quantity…" />
+            </div>
+
+            <div class="form-group">
+              <label>Note <span class="optional">(optional)</span></label>
+              <input type="text" id="stock-note" class="form-input" placeholder="Add a note…" />
+            </div>
+
+            <button class="btn-primary full" id="btn-submit-stock">
+              Confirm Operation
+            </button>
+          </div>
+
+          <div class="stock-recent-panel">
+            <div class="panel-header"><h3>Recent Entries</h3></div>
+            <div id="stock-recent-list" class="activity-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section class="view" id="view-history">
+        <div class="view-header">
+          <h1>Stock History</h1>
+          <div class="header-actions">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" id="history-filter" placeholder="Filter by product…" />
+            </div>
+            <select id="history-type-filter" class="form-select">
+              <option value="">All Types</option>
+              <option value="add">Add</option>
+              <option value="sell">Sell</option>
+              <option value="return">Return</option>
+              <option value="damage">Damage</option>
+              <option value="remove">Remove</option>
+              <option value="adjust">Adjust</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Product -->
+  <div class="modal-overlay hidden" id="product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Product</h2>
+        <button class="modal-close" id="modal-close-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name <span class="required">*</span></label>
+            <input type="text" id="p-name" class="form-input" placeholder="e.g. Premium Coffee Beans" />
+          </div>
+          <div class="form-group">
+            <label>SKU</label>
+            <input type="text" id="p-sku" class="form-input" placeholder="e.g. COF-001" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="p-category" class="form-input" placeholder="e.g. Beverages" />
+          </div>
+          <div class="form-group">
+            <label>Unit</label>
+            <select id="p-unit" class="form-input">
+              <option value="pcs">pcs</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="ltr">ltr</option>
+              <option value="ml">ml</option>
+              <option value="box">box</option>
+              <option value="pack">pack</option>
+              <option value="set">set</option>
+              <option value="pair">pair</option>
+              <option value="m">m</option>
+              <option value="ft">ft</option>
+              <option value="dozen">dozen</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cost Price</label>
+            <input type="number" id="p-cost" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Sell Price</label>
+            <input type="number" id="p-sell" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="initial-stock-group">
+            <label>Initial Stock</label>
+            <input type="number" id="p-stock" class="form-input" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Low Stock Alert</label>
+            <input type="number" id="p-low-alert" class="form-input" placeholder="10" min="0" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn-primary" id="modal-save-btn">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

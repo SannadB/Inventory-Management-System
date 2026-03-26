@@ -1,0 +1,40 @@
+{
+  "name": "inventory-manager",
+  "version": "1.0.0",
+  "description": "Simple Inventory Management App",
+  "main": "main.js",
+  "author": {
+    "name": "Sannad Bilal",
+    "email": "youremail@example.com"
+  },
+  "homepage": "https://yourprojecthomepage.com",
+  "scripts": {
+    "start": "electron --no-sandbox .",
+    "build:linux": "electron-builder --linux",
+    "build:win": "electron-builder --win",
+    "build": "electron-builder --linux --win"
+  },
+  "build": {
+    "appId": "com.inventory.manager",
+    "productName": "InventoryManager",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office",
+      "maintainer": "Sannad Bilal <youremail@example.com>",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  }
+}
